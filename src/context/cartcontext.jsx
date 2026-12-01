@@ -15,6 +15,7 @@ function loadLines() {
 
 export function CartProvider({ children }) {
   const [lines, setLines] = useState(loadLines);
+  const [toast, setToast] = useState(null);
 
   useEffect(() => {
     try {
@@ -23,6 +24,12 @@ export function CartProvider({ children }) {
       /* storage unavailable, ignore */
     }
   }, [lines]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   // Only ids and quantities are stored. Names, prices and images come from the catalog.
   const items = lines
@@ -38,6 +45,8 @@ export function CartProvider({ children }) {
         ? prev.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l))
         : [...prev, { id, qty: 1 }]
     );
+    const product = catalog.find((p) => p.id === id);
+    if (product) setToast({ name: product.name, stamp: Date.now() });
   }
 
   function changeQty(id, delta) {
@@ -61,7 +70,7 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, changeQty, removeItem, clearCart, totalCount, totalPrice }}
+      value={{ items, toast, addItem, changeQty, removeItem, clearCart, totalCount, totalPrice }}
     >
       {children}
     </CartContext.Provider>

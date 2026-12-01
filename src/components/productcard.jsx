@@ -1,7 +1,20 @@
-import { useCart } from "../context/cartcontext";       // header, productcard, cart
+import { useEffect, useState } from "react";
+import { useCart } from "../context/cartcontext";
 
 function ProductCard({ id, image, name, category, price }) {
   const { addItem } = useCart();
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (!added) return;
+    const timer = setTimeout(() => setAdded(false), 1200);
+    return () => clearTimeout(timer);
+  }, [added]);
+
+  function handleAdd() {
+    addItem(id);
+    setAdded(true);
+  }
 
   return (
     <div className="product-card">
@@ -11,8 +24,12 @@ function ProductCard({ id, image, name, category, price }) {
           <button aria-label="Add to wishlist">
             <i className="fa-regular fa-heart"></i>
           </button>
-          <button aria-label="Add to cart" onClick={() => addItem(id)}>
-            <i className="fa-solid fa-cart-shopping"></i>
+          <button
+            aria-label="Add to cart"
+            className={added ? "added" : ""}
+            onClick={handleAdd}
+          >
+            <i className={added ? "fa-solid fa-check" : "fa-solid fa-cart-shopping"}></i>
           </button>
         </div>
       </div>

@@ -50,6 +50,7 @@ function Header() {
             <Link to="/cart" className="cart-link" aria-label="Cart" onClick={close}>
               <i className="fa-solid fa-cart-shopping"></i>
               {totalCount > 0 && <span className="cart-badge">{totalCount}</span>}
+              {totalCount > 0 && <span key={totalCount} className="cart-badge">{totalCount}</span>}
             </Link>
             <button
               className="burger"
