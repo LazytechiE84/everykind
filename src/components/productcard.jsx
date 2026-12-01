@@ -1,4 +1,4 @@
-import { useCart } from "../context/cartcontext.jsx";
+import { useCart } from "../context/cartcontext";       // header, productcard, cart
 
 function ProductCard({ id, image, name, category, price }) {
   const { addItem } = useCart();
